@@ -30,3 +30,8 @@ replay_pid*
 .project
 __pycache__
 /runtime
+
+# Python venvs (added for local mock_mcp_server + bank-website)
+.venv/
+venv/
+*.egg-info/

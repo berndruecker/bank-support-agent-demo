@@ -1,0 +1,60 @@
+{
+  "components": [
+    {
+      "text": "## Admin override review\n\nA fraud detection or block event triggered automatic action against this customer's account. Review the actions taken and approve or reverse.",
+      "type": "text",
+      "id": "Field_Title"
+    },
+    {
+      "label": "Customer",
+      "type": "textfield",
+      "id": "Field_CustomerName",
+      "key": "customerName",
+      "readonly": true
+    },
+    {
+      "label": "Override type",
+      "type": "textfield",
+      "id": "Field_EventType",
+      "key": "eventType",
+      "readonly": true
+    },
+    {
+      "label": "Account",
+      "type": "textfield",
+      "id": "Field_AccountId",
+      "key": "accountIdFromOverride",
+      "readonly": true
+    },
+    {
+      "label": "Actions already taken",
+      "type": "textarea",
+      "id": "Field_ActionSummary",
+      "key": "actionSummary",
+      "readonly": true
+    },
+    {
+      "label": "Decision",
+      "type": "radio",
+      "id": "Field_Decision",
+      "key": "decision",
+      "validate": { "required": true },
+      "values": [
+        { "value": "approve", "label": "Approve termination" },
+        { "value": "reverse", "label": "Reverse — restore customer" }
+      ]
+    },
+    {
+      "label": "Reviewer notes",
+      "type": "textarea",
+      "id": "Field_Notes",
+      "key": "reviewerNotes"
+    }
+  ],
+  "type": "default",
+  "id": "Form_ReviewOverride",
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.6.0",
+  "exporter": { "name": "Camunda Modeler", "version": "5.30.0" },
+  "schemaVersion": 17
+}

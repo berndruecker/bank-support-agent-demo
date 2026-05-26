@@ -901,7 +901,8 @@ async def sse_stream(request: Request, origin: Optional[str] = Header(None)):
     SESSIONS[session_id] = queue
     base = external_base_url(request)
     inbox_abs = urljoin(base, f"inbox/{session_id}")
-    await queue.put(("endpoint", inbox_abs))
+    inbox_rel = f"/inbox/{session_id}"
+    await queue.put(("endpoint", inbox_rel))
     log.debug("SSE connected session=%s endpoint=%s origin=%s", session_id, inbox_abs, origin)
 
     async def event_generator():

@@ -97,7 +97,7 @@
       <bpmn:extensionElements>
         <zeebe:taskDefinition type="io.camunda:http-json:1" retries="3" />
         <zeebe:ioMapping>
-          <zeebe:input source="https://camunda-chat-admin-986421179728.europe-west1.run.app/api/" target="apiBaseUrl" />
+          <zeebe:input source="http://localhost:9400/api/" target="apiBaseUrl" />
           <zeebe:input source="=communicationContext.channelId" target="channelUUID" />
           <zeebe:input source="=communicationContext.conversationId" target="conversationUUID" />
           <zeebe:input source="{{secrets.CHAT_BACKEND_SERVICE_TOKEN}}" target="authToken" />
@@ -207,7 +207,7 @@
       <bpmn:extensionElements>
         <zeebe:taskDefinition type="io.camunda:http-json:1" retries="3" />
         <zeebe:ioMapping>
-          <zeebe:input source="https://camunda-chat-admin-986421179728.europe-west1.run.app/api/" target="apiBaseUrl" />
+          <zeebe:input source="http://localhost:9400/api/" target="apiBaseUrl" />
           <zeebe:input source="=communicationContext.channelId" target="channelUUID" />
           <zeebe:input source="=communicationContext.conversationId" target="conversationUUID" />
           <zeebe:input source="{{secrets.CHAT_BACKEND_SERVICE_TOKEN}}" target="authToken" />

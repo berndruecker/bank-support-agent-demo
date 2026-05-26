@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Camunda Bank · Online Banking</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23ff6900'/%3E%3Ctext x='50' y='62' font-family='-apple-system,sans-serif' font-size='42' font-weight='700' text-anchor='middle' fill='white'%3EC%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <header class="topnav">
+    <div class="brand">
+      <span class="brand-mark">C</span>
+      <span class="brand-name">Camunda Bank</span>
+    </div>
+    <nav class="nav-links">
+      <a href="#" class="active">Accounts</a>
+      <a href="#">Transfers</a>
+      <a href="#">Cards</a>
+      <a href="#">Loans</a>
+      <a href="#">Investments</a>
+    </nav>
+    <div class="user-chip">
+      <div class="avatar">BR</div>
+      <span>Bernd Ruecker</span>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <h1>Good evening, Bernd</h1>
+      <p class="subtitle">Last sign-in just now from Berlin · All systems normal</p>
+    </section>
+
+    <section class="accounts">
+      <article class="account-card checking">
+        <header>
+          <span class="account-type">Checking</span>
+          <span class="account-no">ACC555666778</span>
+        </header>
+        <div class="balance">€5,000<span class="cents">.00</span></div>
+        <footer><span class="bank-tag">Bank of America · BOFAUS3N</span></footer>
+      </article>
+      <article class="account-card savings">
+        <header>
+          <span class="account-type">Savings</span>
+          <span class="account-no">SAV555666778</span>
+        </header>
+        <div class="balance">€50,000<span class="cents">.00</span></div>
+        <footer><span class="bank-tag">+1.8% APY</span></footer>
+      </article>
+      <article class="account-card credit">
+        <header>
+          <span class="account-type">Credit Card</span>
+          <span class="account-no">•••• 4242</span>
+        </header>
+        <div class="balance"><span class="used">€1,234</span><span class="limit"> / €15,000</span></div>
+        <footer><span class="bank-tag">Statement closes in 12 days</span></footer>
+      </article>
+    </section>
+
+    <section class="quick-actions">
+      <button>↗ Transfer</button>
+      <button>⊕ Pay bill</button>
+      <button>↓ Deposit</button>
+      <button>⊟ Statements</button>
+      <button>⊟ Cards</button>
+    </section>
+
+    <section class="transactions">
+      <header class="section-head">
+        <h2>Recent transactions</h2>
+        <a href="#">See all →</a>
+      </header>
+      <ul>
+        <li>
+          <div class="tx-icon income">↓</div>
+          <div class="tx-body"><strong>Salary</strong><small>Camunda GmbH · Direct deposit</small></div>
+          <div class="tx-meta"><span class="amount income">+€4,200.00</span><small>Today</small></div>
+        </li>
+        <li>
+          <div class="tx-icon outgoing">↑</div>
+          <div class="tx-body"><strong>Lidl</strong><small>Groceries · Berlin Mitte</small></div>
+          <div class="tx-meta"><span class="amount">−€34.20</span><small>Yesterday</small></div>
+        </li>
+        <li>
+          <div class="tx-icon outgoing">↑</div>
+          <div class="tx-body"><strong>Spotify</strong><small>Subscription</small></div>
+          <div class="tx-meta"><span class="amount">−€9.99</span><small>3 days ago</small></div>
+        </li>
+        <li>
+          <div class="tx-icon outgoing">↑</div>
+          <div class="tx-body"><strong>Deutsche Bahn</strong><small>ICE Berlin → Munich</small></div>
+          <div class="tx-meta"><span class="amount">−€129.00</span><small>5 days ago</small></div>
+        </li>
+        <li>
+          <div class="tx-icon outgoing">↑</div>
+          <div class="tx-body"><strong>Rewe</strong><small>Groceries</small></div>
+          <div class="tx-meta"><span class="amount">−€56.78</span><small>1 week ago</small></div>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <button id="chat-fab" aria-label="Open support chat">
+    <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M12 3C6.48 3 2 6.86 2 11.5c0 2.39 1.27 4.55 3.32 6.09L5 22l4.27-2.06c.86.21 1.78.31 2.73.31 5.52 0 10-3.86 10-8.75S17.52 3 12 3z"/></svg>
+    <span>Need help?</span>
+  </button>
+
+  <aside id="chat" class="hidden" role="dialog" aria-label="Bank support chat">
+    <header class="chat-head">
+      <div class="chat-head-left">
+        <div class="agent-avatar">AI</div>
+        <div>
+          <strong>Camunda Bank Support</strong>
+          <div class="status"><span class="dot"></span> Online · Powered by Camunda Agentic Orchestration</div>
+        </div>
+      </div>
+      <div class="chat-head-actions">
+        <button id="trace-toggle" title="Show process trace">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M3 4h7v6H3V4zm0 10h7v6H3v-6zm11 0h7v6h-7v-6zM14 4h7v6h-7V4z"/></svg>
+        </button>
+        <button id="chat-close" aria-label="Close chat">✕</button>
+      </div>
+    </header>
+
+    <div class="chat-body">
+      <div id="messages" class="messages">
+        <div class="msg agent">
+          <div class="msg-avatar">AI</div>
+          <div class="msg-bubble">
+            <p>Hi Bernd 👋 I'm your AI banking assistant. I can help with accounts, cards, loans and more.</p>
+            <p>Try: <em>"What are my account details? Customer id 42"</em></p>
+          </div>
+        </div>
+      </div>
+      <aside id="trace" class="trace hidden">
+        <header>
+          <strong>Process trace</strong>
+          <small id="trace-pi">no instance</small>
+        </header>
+        <ol id="trace-events"></ol>
+        <footer><small>Live BPMN element events via Camunda REST</small></footer>
+      </aside>
+    </div>
+
+    <form id="chat-form" class="chat-input">
+      <input id="chat-text" type="text" autocomplete="off" placeholder="Type a message…" required />
+      <button type="submit" aria-label="Send">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M2 21l21-9L2 3v7l15 2-15 2v7z"/></svg>
+      </button>
+    </form>
+  </aside>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
