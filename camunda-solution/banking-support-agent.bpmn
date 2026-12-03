@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_04o12p6" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.44.0" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.8.0">
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_04o12p6" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.46.1" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.8.0">
   <bpmn:process id="banking-support-agent" isExecutable="true">
     <bpmn:adHocSubProcess id="AI_CustomerSupportAgent" name="Customer Support Agent" zeebe:modelerTemplate="io.camunda.connectors.agenticai.aiagent.jobworker.v1" zeebe:modelerTemplateVersion="3" zeebe:modelerTemplateIcon="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMTYiIGN5PSIxNiIgcj0iMTYiIGZpbGw9IiNBNTZFRkYiLz4KPG1hc2sgaWQ9InBhdGgtMi1vdXRzaWRlLTFfMTg1XzYiIG1hc2tVbml0cz0idXNlclNwYWNlT25Vc2UiIHg9IjQiIHk9IjQiIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgZmlsbD0iYmxhY2siPgo8cmVjdCBmaWxsPSJ3aGl0ZSIgeD0iNCIgeT0iNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ii8+CjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNMjAuMDEwNSAxMi4wOTg3QzE4LjQ5IDEwLjU4OTQgMTcuMTU5NCA4LjEwODE0IDE2LjE3OTkgNi4wMTEwM0MxNi4xNTIgNi4wMDQ1MSAxNi4xMTc2IDYgMTYuMDc5NCA2QzE2LjA0MTEgNiAxNi4wMDY2IDYuMDA0NTEgMTUuOTc4OCA2LjAxMTA0QzE0Ljk5OTQgOC4xMDgxNCAxMy42Njk3IDEwLjU4ODkgMTIuMTQ4MSAxMi4wOTgxQzEwLjYyNjkgMTMuNjA3MSA4LjEyNTY4IDE0LjkyNjQgNi4wMTE1NyAxNS44OTgxQzYuMDA0NzQgMTUuOTI2MSA2IDE1Ljk2MTEgNiAxNkM2IDE2LjAzODcgNi4wMDQ2OCAxNi4wNzM2IDYuMDExNDQgMTYuMTAxNEM4LjEyNTE5IDE3LjA3MjkgMTAuNjI2MiAxOC4zOTE5IDEyLjE0NzcgMTkuOTAxNkMxMy42Njk3IDIxLjQxMDcgMTQuOTk5NiAyMy44OTIgMTUuOTc5MSAyNS45ODlDMTYuMDA2OCAyNS45OTU2IDE2LjA0MTEgMjYgMTYuMDc5MyAyNkMxNi4xMTc1IDI2IDE2LjE1MTkgMjUuOTk1NCAxNi4xNzk2IDI1Ljk4OUMxNy4xNTkxIDIzLjg5MiAxOC40ODg4IDIxLjQxMSAyMC4wMDk5IDE5LjkwMjFNMjAuMDA5OSAxOS45MDIxQzIxLjUyNTMgMTguMzk4NyAyMy45NDY1IDE3LjA2NjkgMjUuOTkxNSAxNi4wODI0QzI1Ljk5NjUgMTYuMDU5MyAyNiAxNi4wMzEgMjYgMTUuOTk5N0MyNiAxNS45Njg0IDI1Ljk5NjUgMTUuOTQwMyAyNS45OTE1IDE1LjkxNzFDMjMuOTQ3NCAxNC45MzI3IDIxLjUyNTkgMTMuNjAxIDIwLjAxMDUgMTIuMDk4NyIvPgo8L21hc2s+CjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNMjAuMDEwNSAxMi4wOTg3QzE4LjQ5IDEwLjU4OTQgMTcuMTU5NCA4LjEwODE0IDE2LjE3OTkgNi4wMTEwM0MxNi4xNTIgNi4wMDQ1MSAxNi4xMTc2IDYgMTYuMDc5NCA2QzE2LjA0MTEgNiAxNi4wMDY2IDYuMDA0NTEgMTUuOTc4OCA2LjAxMTA0QzE0Ljk5OTQgOC4xMDgxNCAxMy42Njk3IDEwLjU4ODkgMTIuMTQ4MSAxMi4wOTgxQzEwLjYyNjkgMTMuNjA3MSA4LjEyNTY4IDE0LjkyNjQgNi4wMTE1NyAxNS44OTgxQzYuMDA0NzQgMTUuOTI2MSA2IDE1Ljk2MTEgNiAxNkM2IDE2LjAzODcgNi4wMDQ2OCAxNi4wNzM2IDYuMDExNDQgMTYuMTAxNEM4LjEyNTE5IDE3LjA3MjkgMTAuNjI2MiAxOC4zOTE5IDEyLjE0NzcgMTkuOTAxNkMxMy42Njk3IDIxLjQxMDcgMTQuOTk5NiAyMy44OTIgMTUuOTc5MSAyNS45ODlDMTYuMDA2OCAyNS45OTU2IDE2LjA0MTEgMjYgMTYuMDc5MyAyNkMxNi4xMTc1IDI2IDE2LjE1MTkgMjUuOTk1NCAxNi4xNzk2IDI1Ljk4OUMxNy4xNTkxIDIzLjg5MiAxOC40ODg4IDIxLjQxMSAyMC4wMDk5IDE5LjkwMjFNMjAuMDA5OSAxOS45MDIxQzIxLjUyNTMgMTguMzk4NyAyMy45NDY1IDE3LjA2NjkgMjUuOTkxNSAxNi4wODI0QzI1Ljk5NjUgMTYuMDU5MyAyNiAxNi4wMzEgMjYgMTUuOTk5N0MyNiAxNS45Njg0IDI1Ljk5NjUgMTUuOTQwMyAyNS45OTE1IDE1LjkxNzFDMjMuOTQ3NCAxNC45MzI3IDIxLjUyNTkgMTMuNjAxIDIwLjAxMDUgMTIuMDk4NyIgZmlsbD0id2hpdGUiLz4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0yMC4wMTA1IDEyLjA5ODdDMTguNDkgMTAuNTg5NCAxNy4xNTk0IDguMTA4MTQgMTYuMTc5OSA2LjAxMTAzQzE2LjE1MiA2LjAwNDUxIDE2LjExNzYgNiAxNi4wNzk0IDZDMTYuMDQxMSA2IDE2LjAwNjYgNi4wMDQ1MSAxNS45Nzg4IDYuMDExMDRDMTQuOTk5NCA4LjEwODE0IDEzLjY2OTcgMTAuNTg4OSAxMi4xNDgxIDEyLjA5ODFDMTAuNjI2OSAxMy42MDcxIDguMTI1NjggMTQuOTI2NCA2LjAxMTU3IDE1Ljg5ODFDNi4wMDQ3NCAxNS45MjYxIDYgMTUuOTYxMSA2IDE2QzYgMTYuMDM4NyA2LjAwNDY4IDE2LjA3MzYgNi4wMTE0NCAxNi4xMDE0QzguMTI1MTkgMTcuMDcyOSAxMC42MjYyIDE4LjM5MTkgMTIuMTQ3NyAxOS45MDE2QzEzLjY2OTcgMjEuNDEwNyAxNC45OTk2IDIzLjg5MiAxNS45NzkxIDI1Ljk4OUMxNi4wMDY4IDI1Ljk5NTYgMTYuMDQxMSAyNiAxNi4wNzkzIDI2QzE2LjExNzUgMjYgMTYuMTUxOSAyNS45OTU0IDE2LjE3OTYgMjUuOTg5QzE3LjE1OTEgMjMuODkyIDE4LjQ4ODggMjEuNDExIDIwLjAwOTkgMTkuOTAyMU0yMC4wMDk5IDE5LjkwMjFDMjEuNTI1MyAxOC4zOTg3IDIzLjk0NjUgMTcuMDY2OSAyNS45OTE1IDE2LjA4MjRDMjUuOTk2NSAxNi4wNTkzIDI2IDE2LjAzMSAyNiAxNS45OTk3QzI2IDE1Ljk2ODQgMjUuOTk2NSAxNS45NDAzIDI1Ljk5MTUgMTUuOTE3MUMyMy45NDc0IDE0LjkzMjcgMjEuNTI1OSAxMy42MDEgMjAuMDEwNSAxMi4wOTg3IiBzdHJva2U9IiM0OTFEOEIiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgbWFzaz0idXJsKCNwYXRoLTItb3V0c2lkZS0xXzE4NV82KSIvPgo8L3N2Zz4K">
       <bpmn:extensionElements>
@@ -200,7 +200,7 @@ The subflow owns customer communication. So when it ends do NOT communicate with
             <zeebe:taskDefinition type="io.camunda:http-json:1" retries="3" />
             <zeebe:ioMapping>
               <zeebe:input source="PUT" target="method" />
-              <zeebe:input source="=&#34;http://localhost:9400/api/channels/&#34; + supportCase.communicationContext.channelId + &#34;/conversations/&#34; + supportCase.communicationContext.conversationId + &#34;/messages/&#34; + uuid()" target="url" />
+              <zeebe:input source="=&#34;http://host.docker.internal:9400/api/channels/&#34; + supportCase.communicationContext.channelId + &#34;/conversations/&#34; + supportCase.communicationContext.conversationId + &#34;/messages/&#34; + uuid()" target="url" />
               <zeebe:input source="={&#34;type&#34;: &#34;bearer&#34;, &#34;token&#34;: &#34;none&#34;}" target="authentication" />
               <zeebe:input source="={&#34;senderUsername&#34;:&#34;Security&#34;,&#34;parts&#34;:[{&#34;type&#34;:&#34;text&#34;,&#34;content&#34;:&#34;🔒 Suspicious activity detected on your account. We have temporarily secured your card and accounts as a precaution. A security specialist will call you shortly to verify recent transactions.&#34;,&#34;position&#34;:0}]}" target="body" />
               <zeebe:input source="=false" target="storeResponse" />
@@ -220,10 +220,6 @@ The subflow owns customer communication. So when it ends do NOT communicate with
         <bpmn:sequenceFlow id="Flow_1fdd7lq" sourceRef="Task_FreezeAccountsOnFraud" targetRef="Task_NotifyCustomerFraud" />
       </bpmn:subProcess>
       <bpmn:subProcess id="EventSubProc_BlockCustomer" name="Customer Block (Compliance)" triggeredByEvent="true">
-        <bpmn:startEvent id="StartEvent_BlockMsg" name="Block alert" isInterrupting="false">
-          <bpmn:outgoing>Flow_BlockToFreeze</bpmn:outgoing>
-          <bpmn:messageEventDefinition id="MED_Block" messageRef="Message_CustomerBlock" />
-        </bpmn:startEvent>
         <bpmn:serviceTask id="Task_BlockAllProducts" name="Block all products (MCP)">
           <bpmn:extensionElements>
             <zeebe:taskDefinition type="io.camunda.agenticai:mcpremoteclient:1" retries="3" />
@@ -248,7 +244,7 @@ The subflow owns customer communication. So when it ends do NOT communicate with
             <zeebe:taskDefinition type="io.camunda:http-json:1" retries="3" />
             <zeebe:ioMapping>
               <zeebe:input source="PUT" target="method" />
-              <zeebe:input source="=&#34;http://localhost:9400/api/channels/&#34; + supportCase.communicationContext.channelId + &#34;/conversations/&#34; + supportCase.communicationContext.conversationId + &#34;/messages/&#34; + uuid()" target="url" />
+              <zeebe:input source="=&#34;http://host.docker.internal:9400/api/channels/&#34; + supportCase.communicationContext.channelId + &#34;/conversations/&#34; + supportCase.communicationContext.conversationId + &#34;/messages/&#34; + uuid()" target="url" />
               <zeebe:input source="={&#34;type&#34;: &#34;bearer&#34;, &#34;token&#34;: &#34;none&#34;}" target="authentication" />
               <zeebe:input source="={&#34;senderUsername&#34;:&#34;Security&#34;,&#34;parts&#34;:[{&#34;type&#34;:&#34;text&#34;,&#34;content&#34;:&#34;🚫 Your account has been blocked pending a compliance review. All products (checking, savings, cards) are frozen and online access is suspended. This action is final pending regulatory review. For questions, contact compliance@camunda-bank.example. Reference will be provided by post within 5 business days.&#34;,&#34;position&#34;:0}]}" target="body" />
               <zeebe:input source="=false" target="storeResponse" />
@@ -267,6 +263,10 @@ The subflow owns customer communication. So when it ends do NOT communicate with
         <bpmn:sequenceFlow id="Flow_BlockToFreeze" sourceRef="StartEvent_BlockMsg" targetRef="Task_BlockAllProducts" />
         <bpmn:sequenceFlow id="Flow_BlockFreezeToNotify" sourceRef="Task_BlockAllProducts" targetRef="Task_NotifyCustomerBlocked" />
         <bpmn:sequenceFlow id="Flow_BlockNotifyToEnd" sourceRef="Task_NotifyCustomerBlocked" targetRef="Event_BlockHandled" />
+        <bpmn:startEvent id="StartEvent_BlockMsg" name="Block alert" isInterrupting="false">
+          <bpmn:outgoing>Flow_BlockToFreeze</bpmn:outgoing>
+          <bpmn:messageEventDefinition id="MED_Block" messageRef="Message_CustomerBlock" />
+        </bpmn:startEvent>
       </bpmn:subProcess>
     </bpmn:adHocSubProcess>
     <bpmn:boundaryEvent id="BoundaryEvent_AdminOverride" name="Admin override (fraud)" attachedToRef="AI_CustomerSupportAgent">
@@ -330,7 +330,7 @@ The subflow owns customer communication. So when it ends do NOT communicate with
         <zeebe:taskDefinition type="io.camunda:http-json:1" retries="3" />
         <zeebe:ioMapping>
           <zeebe:input source="PUT" target="method" />
-          <zeebe:input source="=&#34;http://localhost:9400/api/channels/&#34; + supportCase.communicationContext.channelId + &#34;/conversations/&#34; + supportCase.communicationContext.conversationId + &#34;/messages/&#34; + uuid()" target="url" />
+          <zeebe:input source="=&#34;http://host.docker.internal:9400/api/channels/&#34; + supportCase.communicationContext.channelId + &#34;/conversations/&#34; + supportCase.communicationContext.conversationId + &#34;/messages/&#34; + uuid()" target="url" />
           <zeebe:input source="={&#34;type&#34;: &#34;bearer&#34;, &#34;token&#34;: &#34;none&#34;}" target="authentication" />
           <zeebe:input source="={&#34;senderUsername&#34;:&#34;Security&#34;,&#34;parts&#34;:[{&#34;type&#34;:&#34;text&#34;,&#34;content&#34;:&#34;Our earlier security alert was a false positive. Your accounts have been restored and your card is active again. We apologize for the inconvenience.&#34;,&#34;position&#34;:0}]}" target="body" />
           <zeebe:input source="=false" target="storeResponse" />
@@ -438,18 +438,6 @@ The subflow owns customer communication. So when it ends do NOT communicate with
       <bpmn:outgoing>Flow_18e2jyj</bpmn:outgoing>
       <bpmn:messageEventDefinition id="MessageEventDefinition_1p5ydf6" messageRef="Message_3hatd6n" />
     </bpmn:startEvent>
-    <bpmn:serviceTask id="Task_LoadCustomerMasterData" name="Load customer master data" zeebe:modelerTemplate="io.camunda.connectors.Jdbc.v1" zeebe:modelerTemplateVersion="1" zeebe:modelerTemplateIcon="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTMiIGhlaWdodD0iNTEyIiBmaWxsPSJub25lIiB2aWV3Qm94PSIwIDAgNTEzIDUxMiI+CiAgPGcgY2xpcC1wYXRoPSJ1cmwoI2EpIj4KICAgIDxwYXRoIGZpbGw9IiMwMDAiIGQ9Ik00MjIuMDY5IDQxNi45OTVWMjUzLjA0NGgtMjQuNzU2VjQ0NC4zMmg5OS4wMjR2LTI3LjMyNWgtNzQuMjY4Wm0tNzQuMjY4LTE2My45NTFoLTQ5LjUxMmMtNi41NjUgMC0xMi44NjIgMi44NzktMTcuNTA1IDguMDA0LTQuNjQzIDUuMTI0LTcuMjUxIDEyLjA3NC03LjI1MSAxOS4zMjJ2MTM2LjYyNWMwIDcuMjQ3IDIuNjA4IDE0LjE5NyA3LjI1MSAxOS4zMjEgNC42NDMgNS4xMjUgMTAuOTQgOC4wMDQgMTcuNTA1IDguMDA0aDEyLjM3OHYyNy4zMjVjMCA3LjI0NyAyLjYwOCAxNC4xOTcgNy4yNTEgMTkuMzIxIDQuNjQzIDUuMTI1IDEwLjk0IDguMDA0IDE3LjUwNSA4LjAwNGgyNC43NTZ2LTI3LjMyNWgtMjQuNzU2VjQ0NC4zMmgxMi4zNzhjNi41NjYgMCAxMi44NjMtMi44NzkgMTcuNTA1LTguMDA0IDQuNjQzLTUuMTI0IDcuMjUxLTEyLjA3NCA3LjI1MS0xOS4zMjFWMjgwLjM3YzAtNy4yNDgtMi42MDgtMTQuMTk4LTcuMjUxLTE5LjMyMi00LjY0Mi01LjEyNS0xMC45MzktOC4wMDQtMTcuNTA1LTguMDA0Wm0tNDkuNTEyIDE2My45NTFWMjgwLjM3aDQ5LjUxMnYxMzYuNjI1aC00OS41MTJabS03NC4yNjggMjcuMzI1aC03NC4yNjh2LTI3LjMyNWg3NC4yNjh2LTU0LjY1aC00OS41MTJjLTYuNTY2IDAtMTIuODYyLTIuODc5LTE3LjUwNS04LjAwNC00LjY0My01LjEyNC03LjI1MS0xMi4wNzQtNy4yNTEtMTkuMzIxdi01NC42NWMwLTcuMjQ4IDIuNjA4LTE0LjE5OCA3LjI1MS0xOS4zMjIgNC42NDMtNS4xMjUgMTAuOTM5LTguMDA0IDE3LjUwNS04LjAwNGg3NC4yNjh2MjcuMzI2aC03NC4yNjh2NTQuNjVoNDkuNTEyYzYuNTY2IDAgMTIuODYzIDIuODc4IDE3LjUwNSA4LjAwMyA0LjY0MyA1LjEyNCA3LjI1MSAxMi4wNzUgNy4yNTEgMTkuMzIydjU0LjY1YzAgNy4yNDctMi42MDggMTQuMTk3LTcuMjUxIDE5LjMyMS00LjY0MiA1LjEyNS0xMC45MzkgOC4wMDQtMTcuNTA1IDguMDA0WiIvPgogICAgPHBhdGggZmlsbD0iI0M2MjlDRCIgZD0iTTE2MC42OTUgMTMuMDMyYy02My4wNjYgMC0xMzAuOTQzIDE2LjQ1LTEzMC45NDMgNTIuNTU3djIzNi41MDZjMCAyMi4wNyAyNS40MDMgMzYuNzYyIDU5LjUyIDQ0Ljg3di0yNi44ODJjLTIzLjczNi02LjIxLTM1LjA2LTE1LjAxOS0zNS43MTItMTcuOTg4di00Ni45MzhjMTcuNzggOS44NDIgMTcuNzMzIDkuMTg1IDQ1LjQyNCAxMi4wMDl2LTI2LjI0N2MtNDYuMTYyLTQuOTU5LTQzLjk2NS0xMS44OTktNDUuNDI0LTE3LjY2MXYtNDYuOTM3YzI1LjMzIDE0LjAyNSA2Ny4xNjkgMjAuNjU5IDEwNy4xMzUgMjAuNjU5IDYzLjA2NiAwIDEzMC45NDMtMTYuNDUxIDEzMC45NDMtNTIuNTU3di03OC44NGMtLjAwOS0zNi4xMDctNjcuODgxLTUyLjU1LTEzMC45NDMtNTIuNTVaTTUzLjU0MiA2NS43ODdjMS44MTMtNy4yOTUgMzcuNTE0LTI2LjQ3NyAxMDcuMTUzLTI2LjQ3NyA2OS4wMTQgMCAxMDQuNjk0IDE4Ljg0MyAxMDcuMDk3IDI2LjI3OS0yLjQwMyA3LjQzNS0zOC4wODMgMjYuMjc4LTEwNy4wOTcgMjYuMjc4LTY5LjYzOSAwLTEwNS4zMzktMTkuMTgzLTEwNy4xNTMtMjYuMDhabTIxNC4yODggNzguNDdjLTEuOTEyIDcuMzItMzcuNjAxIDI2LjQ0Ni0xMDcuMTM1IDI2LjQ0Ni02OS42MzkgMC0xMDUuMzM5LTE5LjE4NC0xMDcuMTM1LTI2LjI3OVY5Ny40ODdjMjUuMzMgMTQuMDI1IDY3LjE2OSAyMC42NTkgMTA3LjEzNSAyMC42NTkgMzkuOTY2IDAgODEuODA1LTYuNjM0IDEwNy4xMzUtMjAuNjU5djQ2Ljc3WiIvPgogIDwvZz4KICA8ZGVmcz4KICAgIDxjbGlwUGF0aCBpZD0iYSI+CiAgICAgIDxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0yOS43NTQgNmg0NTIuOTkxdjUwMEgyOS43NTR6Ii8+CiAgICA8L2NsaXBQYXRoPgogIDwvZGVmcz4KPC9zdmc+Cg==">
-      <bpmn:documentation>Always query customer data</bpmn:documentation>
-      <bpmn:extensionElements>
-        <zeebe:taskDefinition type="noop" retries="1" />
-      </bpmn:extensionElements>
-      <bpmn:incoming>Flow_1rqop3e</bpmn:incoming>
-      <bpmn:incoming>Flow_17hp3tr</bpmn:incoming>
-      <bpmn:incoming>Flow_04dj9kf</bpmn:incoming>
-      <bpmn:incoming>Flow_18e2jyj</bpmn:incoming>
-      <bpmn:incoming>Flow_0l0i2vg</bpmn:incoming>
-      <bpmn:outgoing>Flow_0fv4284</bpmn:outgoing>
-    </bpmn:serviceTask>
     <bpmn:sequenceFlow id="Flow_0fv4284" sourceRef="Task_LoadCustomerMasterData" targetRef="AI_CustomerSupportAgent" />
     <bpmn:startEvent id="StartEvent_Chat" name="Customer support chat started" zeebe:modelerTemplate="io.camunda.chat.messageStart.2afef382-db76-4151-a6a3-079b58f0205f.v1" zeebe:modelerTemplateVersion="1" zeebe:modelerTemplateIcon="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAwXzIwMDFfNTApIj4KPHBhdGggZD0iTTE3Ljk4ODYgMzEuODU3MUwxNiAzMC43MTQzTDIwLjU3MTQgMjIuNzE0M0gyNy40Mjg2QzI4LjAzNDggMjIuNzE0MyAyOC42MTYyIDIyLjQ3MzUgMjkuMDQ0OCAyMi4wNDQ4QzI5LjQ3MzUgMjEuNjE2MiAyOS43MTQzIDIxLjAzNDggMjkuNzE0MyAyMC40Mjg2VjYuNzE0MjhDMjkuNzE0MyA2LjEwODA3IDI5LjQ3MzUgNS41MjY2OSAyOS4wNDQ4IDUuMDk4MDRDMjguNjE2MiA0LjY2OTM4IDI4LjAzNDggNC40Mjg1NyAyNy40Mjg2IDQuNDI4NTdINC41NzE0M0MzLjk2NTIyIDQuNDI4NTcgMy4zODM4NCA0LjY2OTM4IDIuOTU1MTggNS4wOTgwNEMyLjUyNjUzIDUuNTI2NjkgMi4yODU3MSA2LjEwODA3IDIuMjg1NzEgNi43MTQyOFYyMC40Mjg2QzIuMjg1NzEgMjEuMDM0OCAyLjUyNjUzIDIxLjYxNjIgMi45NTUxOCAyMi4wNDQ4QzMuMzgzODQgMjIuNDczNSAzLjk2NTIyIDIyLjcxNDMgNC41NzE0MyAyMi43MTQzSDE0Ljg1NzFWMjVINC41NzE0M0MzLjM1OTAxIDI1IDIuMTk2MjUgMjQuNTE4NCAxLjMzODk0IDIzLjY2MTFDMC40ODE2MzEgMjIuODAzNyAwIDIxLjY0MSAwIDIwLjQyODZWNi43MTQyOEMwIDUuNTAxODYgMC40ODE2MzEgNC4zMzkxIDEuMzM4OTQgMy40ODE3OUMyLjE5NjI1IDIuNjI0NDggMy4zNTkwMSAyLjE0Mjg1IDQuNTcxNDMgMi4xNDI4NUgyNy40Mjg2QzI4LjY0MSAyLjE0Mjg1IDI5LjgwMzggMi42MjQ0OCAzMC42NjExIDMuNDgxNzlDMzEuNTE4NCA0LjMzOTEgMzIgNS41MDE4NiAzMiA2LjcxNDI4VjIwLjQyODZDMzIgMjEuNjQxIDMxLjUxODQgMjIuODAzNyAzMC42NjExIDIzLjY2MTFDMjkuODAzOCAyNC41MTg0IDI4LjY0MSAyNSAyNy40Mjg2IDI1SDIxLjg5NzFMMTcuOTg4NiAzMS44NTcxWiIgZmlsbD0iIzBGNjJGRSIvPgo8cGF0aCBkPSJNMjUuMTQyOSA5SDYuODU3MThWMTEuMjg1N0gyNS4xNDI5VjlaIiBmaWxsPSIjMEY2MkZFIi8+CjxwYXRoIGQ9Ik0xOC4yODU3IDE1Ljg1NzFINi44NTcxOFYxOC4xNDI5SDE4LjI4NTdWMTUuODU3MVoiIGZpbGw9IiMwRjYyRkUiLz4KPC9nPgo8ZGVmcz4KPGNsaXBQYXRoIGlkPSJjbGlwMF8yMDAxXzUwIj4KPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiBmaWxsPSJ3aGl0ZSIvPgo8L2NsaXBQYXRoPgo8L2RlZnM+Cjwvc3ZnPgo=">
       <bpmn:extensionElements>
@@ -465,7 +453,7 @@ The subflow owns customer communication. So when it ends do NOT communicate with
       <bpmn:extensionElements>
         <zeebe:taskDefinition type="io.camunda:http-json:1" retries="3" />
         <zeebe:ioMapping>
-          <zeebe:input source="http://localhost:9400/api/" target="apiBaseUrl" />
+          <zeebe:input source="{{secrets.CHAT_BACKEND_BASE_URL}}/api/" target="apiBaseUrl" />
           <zeebe:input source="=supportCase.communicationContext.channelId" target="channelUUID" />
           <zeebe:input source="=supportCase.communicationContext.conversationId" target="conversationUUID" />
           <zeebe:input source="{{secrets.CHAT_BACKEND_SERVICE_TOKEN}}" target="authToken" />
@@ -514,6 +502,18 @@ The subflow owns customer communication. So when it ends do NOT communicate with
     <bpmn:sequenceFlow id="Flow_04dj9kf" sourceRef="StartEvent_Blank" targetRef="Task_LoadCustomerMasterData" />
     <bpmn:sequenceFlow id="Flow_18e2jyj" sourceRef="Event_0nn09te" targetRef="Task_LoadCustomerMasterData" />
     <bpmn:sequenceFlow id="Flow_0l0i2vg" sourceRef="Task_ChatThinkingUpdate" targetRef="Task_LoadCustomerMasterData" />
+    <bpmn:serviceTask id="Task_LoadCustomerMasterData" name="Load customer master data" zeebe:modelerTemplate="io.camunda.connectors.Jdbc.v1" zeebe:modelerTemplateVersion="1" zeebe:modelerTemplateIcon="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTMiIGhlaWdodD0iNTEyIiBmaWxsPSJub25lIiB2aWV3Qm94PSIwIDAgNTEzIDUxMiI+CiAgPGcgY2xpcC1wYXRoPSJ1cmwoI2EpIj4KICAgIDxwYXRoIGZpbGw9IiMwMDAiIGQ9Ik00MjIuMDY5IDQxNi45OTVWMjUzLjA0NGgtMjQuNzU2VjQ0NC4zMmg5OS4wMjR2LTI3LjMyNWgtNzQuMjY4Wm0tNzQuMjY4LTE2My45NTFoLTQ5LjUxMmMtNi41NjUgMC0xMi44NjIgMi44NzktMTcuNTA1IDguMDA0LTQuNjQzIDUuMTI0LTcuMjUxIDEyLjA3NC03LjI1MSAxOS4zMjJ2MTM2LjYyNWMwIDcuMjQ3IDIuNjA4IDE0LjE5NyA3LjI1MSAxOS4zMjEgNC42NDMgNS4xMjUgMTAuOTQgOC4wMDQgMTcuNTA1IDguMDA0aDEyLjM3OHYyNy4zMjVjMCA3LjI0NyAyLjYwOCAxNC4xOTcgNy4yNTEgMTkuMzIxIDQuNjQzIDUuMTI1IDEwLjk0IDguMDA0IDE3LjUwNSA4LjAwNGgyNC43NTZ2LTI3LjMyNWgtMjQuNzU2VjQ0NC4zMmgxMi4zNzhjNi41NjYgMCAxMi44NjMtMi44NzkgMTcuNTA1LTguMDA0IDQuNjQzLTUuMTI0IDcuMjUxLTEyLjA3NCA3LjI1MS0xOS4zMjFWMjgwLjM3YzAtNy4yNDgtMi42MDgtMTQuMTk4LTcuMjUxLTE5LjMyMi00LjY0Mi01LjEyNS0xMC45MzktOC4wMDQtMTcuNTA1LTguMDA0Wm0tNDkuNTEyIDE2My45NTFWMjgwLjM3aDQ5LjUxMnYxMzYuNjI1aC00OS41MTJabS03NC4yNjggMjcuMzI1aC03NC4yNjh2LTI3LjMyNWg3NC4yNjh2LTU0LjY1aC00OS41MTJjLTYuNTY2IDAtMTIuODYyLTIuODc5LTE3LjUwNS04LjAwNC00LjY0My01LjEyNC03LjI1MS0xMi4wNzQtNy4yNTEtMTkuMzIxdi01NC42NWMwLTcuMjQ4IDIuNjA4LTE0LjE5OCA3LjI1MS0xOS4zMjIgNC42NDMtNS4xMjUgMTAuOTM5LTguMDA0IDE3LjUwNS04LjAwNGg3NC4yNjh2MjcuMzI2aC03NC4yNjh2NTQuNjVoNDkuNTEyYzYuNTY2IDAgMTIuODYzIDIuODc4IDE3LjUwNSA4LjAwMyA0LjY0MyA1LjEyNCA3LjI1MSAxMi4wNzUgNy4yNTEgMTkuMzIydjU0LjY1YzAgNy4yNDctMi42MDggMTQuMTk3LTcuMjUxIDE5LjMyMS00LjY0MiA1LjEyNS0xMC45MzkgOC4wMDQtMTcuNTA1IDguMDA0WiIvPgogICAgPHBhdGggZmlsbD0iI0M2MjlDRCIgZD0iTTE2MC42OTUgMTMuMDMyYy02My4wNjYgMC0xMzAuOTQzIDE2LjQ1LTEzMC45NDMgNTIuNTU3djIzNi41MDZjMCAyMi4wNyAyNS40MDMgMzYuNzYyIDU5LjUyIDQ0Ljg3di0yNi44ODJjLTIzLjczNi02LjIxLTM1LjA2LTE1LjAxOS0zNS43MTItMTcuOTg4di00Ni45MzhjMTcuNzggOS44NDIgMTcuNzMzIDkuMTg1IDQ1LjQyNCAxMi4wMDl2LTI2LjI0N2MtNDYuMTYyLTQuOTU5LTQzLjk2NS0xMS44OTktNDUuNDI0LTE3LjY2MXYtNDYuOTM3YzI1LjMzIDE0LjAyNSA2Ny4xNjkgMjAuNjU5IDEwNy4xMzUgMjAuNjU5IDYzLjA2NiAwIDEzMC45NDMtMTYuNDUxIDEzMC45NDMtNTIuNTU3di03OC44NGMtLjAwOS0zNi4xMDctNjcuODgxLTUyLjU1LTEzMC45NDMtNTIuNTVaTTUzLjU0MiA2NS43ODdjMS44MTMtNy4yOTUgMzcuNTE0LTI2LjQ3NyAxMDcuMTUzLTI2LjQ3NyA2OS4wMTQgMCAxMDQuNjk0IDE4Ljg0MyAxMDcuMDk3IDI2LjI3OS0yLjQwMyA3LjQzNS0zOC4wODMgMjYuMjc4LTEwNy4wOTcgMjYuMjc4LTY5LjYzOSAwLTEwNS4zMzktMTkuMTgzLTEwNy4xNTMtMjYuMDhabTIxNC4yODggNzguNDdjLTEuOTEyIDcuMzItMzcuNjAxIDI2LjQ0Ni0xMDcuMTM1IDI2LjQ0Ni02OS42MzkgMC0xMDUuMzM5LTE5LjE4NC0xMDcuMTM1LTI2LjI3OVY5Ny40ODdjMjUuMzMgMTQuMDI1IDY3LjE2OSAyMC42NTkgMTA3LjEzNSAyMC42NTkgMzkuOTY2IDAgODEuODA1LTYuNjM0IDEwNy4xMzUtMjAuNjU5djQ2Ljc3WiIvPgogIDwvZz4KICA8ZGVmcz4KICAgIDxjbGlwUGF0aCBpZD0iYSI+CiAgICAgIDxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0yOS43NTQgNmg0NTIuOTkxdjUwMEgyOS43NTR6Ii8+CiAgICA8L2NsaXBQYXRoPgogIDwvZGVmcz4KPC9zdmc+Cg==">
+      <bpmn:documentation>Always query customer data</bpmn:documentation>
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="noop" retries="1" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_0l0i2vg</bpmn:incoming>
+      <bpmn:incoming>Flow_18e2jyj</bpmn:incoming>
+      <bpmn:incoming>Flow_04dj9kf</bpmn:incoming>
+      <bpmn:incoming>Flow_17hp3tr</bpmn:incoming>
+      <bpmn:incoming>Flow_1rqop3e</bpmn:incoming>
+      <bpmn:outgoing>Flow_0fv4284</bpmn:outgoing>
+    </bpmn:serviceTask>
   </bpmn:process>
   <bpmn:escalation id="Escalation_AdminOverride" name="Admin override" escalationCode="adminOverride" />
   <bpmn:escalation id="Escalation_CustomerBlocked" name="Customer blocked" escalationCode="customerBlocked" />
@@ -534,6 +534,12 @@ The subflow owns customer communication. So when it ends do NOT communicate with
   <bpmn:message id="Message_1qsv5s6" name="7815d82f-5770-4078-ae95-4d2bb4917682" zeebe:modelerTemplate="Template_0zt2ly0" />
   <bpmndi:BPMNDiagram id="BPMNDiagram_1">
     <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="banking-support-agent">
+      <bpmndi:BPMNShape id="Event_CustomerBlockedTerminated_di" bpmnElement="Event_CustomerBlockedTerminated">
+        <dc:Bounds x="1242" y="1182" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1226" y="1225" width="89" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_0qhv81v_di" bpmnElement="AI_CustomerSupportAgent" isExpanded="true">
         <dc:Bounds x="640" y="80" width="670" height="1020" />
         <bpmndi:BPMNLabel />
@@ -661,39 +667,33 @@ The subflow owns customer communication. So when it ends do NOT communicate with
       <bpmndi:BPMNShape id="StartEvent_BlockMsg_di" bpmnElement="StartEvent_BlockMsg">
         <dc:Bounds x="722" y="922" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="710" y="965" width="60" height="14" />
+          <dc:Bounds x="714" y="965" width="52" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_BlockAllProducts_di" bpmnElement="Task_BlockAllProducts">
+        <dc:Bounds x="790" y="900" width="120" height="80" />
+      </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Event_BlockHandled_di" bpmnElement="Event_BlockHandled">
-        <dc:Bounds x="1212" y="922" width="36" height="36" />
+        <dc:Bounds x="1162" y="922" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1188" y="965" width="89" height="14" />
+          <dc:Bounds x="1138" y="965" width="89" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Task_NotifyCustomerBlocked_di" bpmnElement="Task_NotifyCustomerBlocked">
-        <dc:Bounds x="1000" y="900" width="160" height="80" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Task_BlockAllProducts_di" bpmnElement="Task_BlockAllProducts">
-        <dc:Bounds x="820" y="900" width="120" height="80" />
+        <dc:Bounds x="960" y="900" width="160" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="Flow_BlockToFreeze_di" bpmnElement="Flow_BlockToFreeze">
         <di:waypoint x="758" y="940" />
-        <di:waypoint x="820" y="940" />
+        <di:waypoint x="790" y="940" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_BlockFreezeToNotify_di" bpmnElement="Flow_BlockFreezeToNotify">
-        <di:waypoint x="940" y="940" />
-        <di:waypoint x="1000" y="940" />
+        <di:waypoint x="910" y="940" />
+        <di:waypoint x="960" y="940" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_BlockNotifyToEnd_di" bpmnElement="Flow_BlockNotifyToEnd">
-        <di:waypoint x="1160" y="940" />
-        <di:waypoint x="1212" y="940" />
+        <di:waypoint x="1120" y="940" />
+        <di:waypoint x="1162" y="940" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNShape id="Event_CustomerBlockedTerminated_di" bpmnElement="Event_CustomerBlockedTerminated">
-        <dc:Bounds x="1142" y="1182" width="36" height="36" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="1110" y="1225" width="120" height="27" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Task_ReviewAdminOverride_di" bpmnElement="Task_ReviewAdminOverride">
         <dc:Bounds x="1380" y="1060" width="120" height="80" />
       </bpmndi:BPMNShape>
@@ -791,8 +791,7 @@ The subflow owns customer communication. So when it ends do NOT communicate with
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="Flow_BlockToTerminate_di" bpmnElement="Flow_BlockToTerminate">
         <di:waypoint x="1260" y="1118" />
-        <di:waypoint x="1260" y="1200" />
-        <di:waypoint x="1178" y="1200" />
+        <di:waypoint x="1260" y="1182" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_OverrideToReview_di" bpmnElement="Flow_OverrideToReview">
         <di:waypoint x="1328" y="1100" />

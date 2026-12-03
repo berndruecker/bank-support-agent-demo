@@ -2,12 +2,32 @@
 
 **...THIS NEADS CLEANUP...**
 
+## Quick Start (Commands Only)
+
+```shell
+SET OPENAI_API_KEY=...
+cd python-agents
+pip install -r requirements.txt
+uvicorn credit_card_loss_agent:app --reload --host 0.0.0.0 --port 8000
+```
+
+```shell
+cd bank-website
+pip install fastapi "uvicorn[standard]" httpx sse-starlette
+python main.py
+```
+
+```shell
+cd a2a-connector
+mvn clean spring-boot:run
+```
+
 ## Prerequisites
 
 - Camunda 8.8.0 or higher (for the Agents / Agentic Orchestration)
 - Python 3.8+ (for the dummy services)
 - Some API keys (see below), e.g. for OpenAI, Bedrock, etc... You could adjust the models being used.
-- Java 17+ (for A2A connector)
+- Java 21+ (for A2A connector)
 
 ## Camunda Orchestration Cluster
 
@@ -115,7 +135,7 @@ Next up - you can start the **A2A Connector Prototype**:
 
 ```shell
 cd a2a-connector
-mvn ...
+mvn clean spring-boot:run
 ```
 
 This connects to the Camunda endpoints as defined above:
