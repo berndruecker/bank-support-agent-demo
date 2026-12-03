@@ -124,6 +124,89 @@ async def search_process_instance(conversation_uuid: str) -> str | None:
     return None
 
 
+async def wait_for_process_instance(
+    conversation_uuid: str,
+    timeout_seconds: float = 8.0,
+    interval_seconds: float = 0.8,
+) -> str | None:
+    """Wait briefly for exported/searchable variables to catch up after publication."""
+    deadline = time.monotonic() + timeout_seconds
+    while time.monotonic() < deadline:
+        pi_key = await search_process_instance(conversation_uuid)
+        if pi_key:
+            return pi_key
+        await asyncio.sleep(interval_seconds)
+    return None
+
+
+async def message_correlation_diagnostics(conversation_uuid: str) -> dict[str, Any]:
+    diagnostics: dict[str, Any] = {
+        "messageName": CHAT_MESSAGE_NAME,
+        "conversationUUID": conversation_uuid,
+        "matchingConversationVariables": 0,
+        "messageSubscriptionsForConversation": 0,
+        "messageSubscriptionsTotal": 0,
+        "deployedStartProcessVersions": [],
+    }
+    async with httpx.AsyncClient(timeout=10.0) as client:
+        try:
+            vars_resp = await client.post(
+                f"{CAMUNDA_REST}/v2/variables/search",
+                json={
+                    "filter": {"name": "conversationUUID", "value": f'"{conversation_uuid}"'},
+                    "page": {"limit": 10},
+                },
+                auth=CAMUNDA_AUTH,
+            )
+            if vars_resp.status_code < 300:
+                diagnostics["matchingConversationVariables"] = len(vars_resp.json().get("items", []))
+        except Exception:
+            pass
+
+        try:
+            subs_resp = await client.post(
+                f"{CAMUNDA_REST}/v2/message-subscriptions/search",
+                json={
+                    "filter": {"messageName": CHAT_MESSAGE_NAME, "correlationKey": conversation_uuid},
+                    "page": {"limit": 20},
+                },
+                auth=CAMUNDA_AUTH,
+            )
+            if subs_resp.status_code < 300:
+                diagnostics["messageSubscriptionsForConversation"] = len(subs_resp.json().get("items", []))
+        except Exception:
+            pass
+
+        try:
+            subs_all_resp = await client.post(
+                f"{CAMUNDA_REST}/v2/message-subscriptions/search",
+                json={"filter": {"messageName": CHAT_MESSAGE_NAME}, "page": {"limit": 20}},
+                auth=CAMUNDA_AUTH,
+            )
+            if subs_all_resp.status_code < 300:
+                diagnostics["messageSubscriptionsTotal"] = len(subs_all_resp.json().get("items", []))
+        except Exception:
+            pass
+
+        try:
+            defs_resp = await client.post(
+                f"{CAMUNDA_REST}/v2/process-definitions/search",
+                json={"filter": {"processDefinitionId": "banking-support-agent"}, "page": {"limit": 10}},
+                auth=CAMUNDA_AUTH,
+            )
+            if defs_resp.status_code < 300:
+                versions = [
+                    item.get("version")
+                    for item in defs_resp.json().get("items", [])
+                    if item.get("processDefinitionId") == "banking-support-agent"
+                ]
+                diagnostics["deployedStartProcessVersions"] = sorted(v for v in versions if v is not None)
+        except Exception:
+            pass
+
+    return diagnostics
+
+
 async def poll_trace(cid: str, pi_key: str) -> None:
     seen: set[str] = set()
     queue = _trace_queue(cid)
@@ -214,8 +297,30 @@ async def chat_send(msg: ChatMessage):
     result = await publish_chat_message(msg.conversationUUID, msg.text)
     pi_key = result.get("processInstanceKey")
     if not pi_key:
-        await asyncio.sleep(0.6)
-        pi_key = await search_process_instance(msg.conversationUUID)
+        pi_key = await wait_for_process_instance(msg.conversationUUID)
+    if not pi_key:
+        # Follow-up messages may correlate to the same running conversation instance.
+        pi_key = CID_TO_PI.get(msg.conversationUUID)
+    if not pi_key:
+        diagnostics = await message_correlation_diagnostics(msg.conversationUUID)
+        log.error(
+            "No process instance correlated cid=%s messageKey=%s diagnostics=%s",
+            msg.conversationUUID,
+            result.get("messageKey"),
+            diagnostics,
+        )
+        raise HTTPException(
+            status_code=502,
+            detail={
+                "error": "message-not-correlated",
+                "message": (
+                    "Camunda accepted the message, but it neither started a new process nor "
+                    "correlated to a known instance for this conversationUUID."
+                ),
+                "messageKey": result.get("messageKey"),
+                "diagnostics": diagnostics,
+            },
+        )
 
     if pi_key:
         pi_key = str(pi_key)

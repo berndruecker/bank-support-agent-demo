@@ -3,21 +3,30 @@
 (() => {
   // Persist conversationUUID across page reloads so demo + back-and-forth survive refresh.
   const CID_KEY = "bank.conversationUUID";
-  let conversationUUID = localStorage.getItem(CID_KEY);
-  if (!conversationUUID) {
-    conversationUUID = crypto.randomUUID();
-    localStorage.setItem(CID_KEY, conversationUUID);
+
+  function initConversationUUID() {
+    let cid = localStorage.getItem(CID_KEY);
+    if (!cid) {
+      cid = crypto.randomUUID();
+      localStorage.setItem(CID_KEY, cid);
+      console.log("[bank] initialized new conversationUUID", cid);
+    }
+    return cid;
   }
+
+  let conversationUUID = initConversationUUID();
   console.log("[bank] conversationUUID =", conversationUUID);
 
   const fab = document.getElementById("chat-fab");
   const chat = document.getElementById("chat");
   const closeBtn = document.getElementById("chat-close");
+  const resetBtn = document.getElementById("chat-reset");
   const traceBtn = document.getElementById("trace-toggle");
   const tracePanel = document.getElementById("trace");
   const tracePiLabel = document.getElementById("trace-pi");
   const traceList = document.getElementById("trace-events");
   const messagesEl = document.getElementById("messages");
+  const initialMessagesMarkup = messagesEl ? messagesEl.innerHTML : "";
   const form = document.getElementById("chat-form");
   const input = document.getElementById("chat-text");
   const statusEl = document.querySelector("#chat .status");
@@ -30,6 +39,58 @@
   let traceStream = null;
   let messageStream = null;
   let connectionState = "connecting"; // connecting | online | reconnecting
+
+  function closeStreams() {
+    if (messageStream) {
+      messageStream.close();
+      messageStream = null;
+    }
+    if (traceStream) {
+      traceStream.close();
+      traceStream = null;
+    }
+  }
+
+  function clearConversationUi() {
+    hideThinking();
+    if (messagesEl) {
+      messagesEl.innerHTML = initialMessagesMarkup;
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+    if (traceList) {
+      traceList.innerHTML = "";
+    }
+    if (tracePiLabel) {
+      tracePiLabel.textContent = "no instance";
+    }
+    processInstanceKey = null;
+    seenMessageIds.clear();
+    seenTraceKeys.clear();
+    setStatus("connecting");
+  }
+
+  function resetConversation() {
+    const previousConversationUUID = conversationUUID;
+    const nextConversationUUID = crypto.randomUUID();
+
+    localStorage.setItem(CID_KEY, nextConversationUUID);
+    conversationUUID = nextConversationUUID;
+
+    closeStreams();
+    clearConversationUi();
+    ensureMessageStream();
+    if (!tracePanel.classList.contains("hidden")) {
+      ensureTraceStream();
+    }
+
+    console.log(
+      "[bank] conversation reset succeeded",
+      {
+        from: previousConversationUUID,
+        to: nextConversationUUID,
+      }
+    );
+  }
 
   // ---------- connection status badge ----------
   function setStatus(state) {
@@ -74,13 +135,12 @@
     }
   });
 
-  // "Clear chat" via keyboard shortcut: shift+click on close clears localStorage
-  closeBtn.addEventListener("dblclick", (e) => {
-    if (confirm("Start a fresh conversation? Old messages will be hidden.")) {
-      localStorage.removeItem(CID_KEY);
-      location.reload();
-    }
-  });
+  // Explicit reset action: start a fresh conversation UUID and reload
+  if (resetBtn) {
+    resetBtn.addEventListener("click", () => {
+      resetConversation();
+    });
+  }
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();

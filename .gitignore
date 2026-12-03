@@ -35,3 +35,10 @@ __pycache__
 .venv/
 venv/
 *.egg-info/
+
+# Local secrets / tunnels / env
+ngrok-*.yml
+.env
+*.env
+!.env.example
+_*.log
