@@ -1,253 +1,119 @@
-# How to run this demo
+# How to run the demo
 
-**...THIS NEADS CLEANUP...**
+This gets you from a fresh clone to a working chat with the banking support agent, running locally on **Camunda 8.10**.
 
-## Quick Start (Commands Only)
+```
+Browser ── bank website (:9400) ── Camunda 8.10 (c8run :8080) ──┬── Mock MCP server  (:9201)  account tools
+                                    banking-support-agent.bpmn  ├── Card agent (A2A)   (:8000)  Python / LangChain
+                                    + AI Agent connector        └── AWS Bedrock (Claude)        LLM
+```
+
+## 1. Prerequisites
+
+| Tool | Version | Used for |
+|------|---------|----------|
+| Node.js | 22.18+ | `c8ctl` (Camunda CLI), screenshots |
+| `c8ctl` | 4.6.1+ | start the local cluster, deploy the models (`npm install -g @camunda8/cli`) |
+| Java | 21+ | needed by c8run (started via `c8ctl`) |
+| Python | 3.11+ | bank website, mock MCP server, card agent |
+| AWS account with Bedrock | Claude model access enabled in `us-east-1` | the LLM used by the agents |
+| OpenAI API key | | only for the Python card agent |
+
+> The agents use AWS Bedrock by default. You can switch the model provider in the AI Agent elements (Anthropic, OpenAI, ...) in the Modeler.
+
+## 2. Configure secrets
 
 ```shell
-SET OPENAI_API_KEY=...
-cd python-agents
-pip install -r requirements.txt
-uvicorn credit_card_loss_agent:app --reload --host 0.0.0.0 --port 8000
+cp .env.example .env     # then fill in the AWS keys (and OPENAI_API_KEY)
 ```
+
+All variables in `.env` become connector secrets (`{{secrets.NAME}}` in the BPMN). They must be in the environment **of the process that starts the cluster** – see the header of [.env.example](.env.example).
+
+## 3. Start Camunda 8.10
+
+```shell
+# bash / zsh
+set -a; . ./.env; set +a; c8ctl cluster start 8.10
+```
+
+```powershell
+# PowerShell
+Get-Content .env | ForEach-Object { if ($_ -match '^\s*([^#=]+)=(.*)$') { Set-Item "env:$($matches[1].Trim())" $matches[2].Trim() } }; c8ctl cluster start 8.10
+```
+
+Operate: <http://localhost:8080/operate> (login `demo` / `demo`). Check with `c8ctl cluster status`.
+
+*Prefer Docker?* Use the official [Camunda 8.10 Docker Compose distribution](https://docs.camunda.io/docs/self-managed/quickstart/developer-quickstart/docker-compose/install-start/) and pass the secrets from `.env` to the `connectors` service. In that case set `CHAT_BACKEND_BASE_URL=http://host.docker.internal:9400` and the other two URLs accordingly. (c8run is the path tested for this repo.)
+
+## 4. Start the services (one terminal each)
+
+**Bank website** – the fake bank with chat widget, live process trace and admin page:
 
 ```shell
 cd bank-website
-pip install fastapi "uvicorn[standard]" httpx sse-starlette
-python main.py
-```
-
-```shell
-cd a2a-connector
-mvn clean spring-boot:run
-```
-
-## Prerequisites
-
-- Camunda 8.8.0 or higher (for the Agents / Agentic Orchestration)
-- Python 3.8+ (for the dummy services)
-- Some API keys (see below), e.g. for OpenAI, Bedrock, etc... You could adjust the models being used.
-- Java 21+ (for A2A connector)
-
-## Camunda Orchestration Cluster
-
-You can use either:
-- The provided docker-compose file for local development
-- Camunda SaaS for production-like experience with chat integration
-
-Required environment variables:
-
-```properties
-OPEN_API_KEY=
-OPEN_API_ORG=
-OPEN_API_PROJ=
-
-GMAIL_INBOX_USER=
-GMAIL_INBOX_PASSWORD=
-
-CHAT_BACKEND_SERVICE_TOKEN=
-
-AWS_OPEN_SEARCH_ACCESS_KEY=
-AWS_OPEN_SEARCH_SECRET=
-AWS_OPEN_SEARCH_URL=
-AWS_OPEN_SEARCH_REGION=
-
-AWS_BEDROCK_ACCESS_KEY=
-AWS_BEDROCK_SECRET_KEY=
-
-POSTGRESQL_MASTER_PASSWORD=
-
-TAKTILE_API_KEY=
-TAKTILE_API_ROOT_URL=
-TAKTILE_ENVIRONMENT_URL_PART=
-```
-
-## Credit Card Loss Agent (Langchain/Python)
-
-You need an OpenAPI key and bind it to an environment variable:
-
-```shell
-SET OPENAI_API_KEY=...
-```
-
-Install requirements:
-
-```shell
-cd python-agents
 pip install -r requirements.txt
+python main.py                      # http://localhost:9400   (admin: /admin)
 ```
 
-And start the server:
+Optional settings: `CAMUNDA_REST_ADDRESS` (default `http://localhost:8080`), `CAMUNDA_USERNAME` / `CAMUNDA_PASSWORD` (default `demo`/`demo`), `PORT`.
+
+**Mock MCP server** – account management tools with hard-coded customer data:
 
 ```shell
-uvicorn credit_card_loss_agent:app --reload --host 0.0.0.0 --port 8000
+cd python-agents/account-management-mcp
+pip install -r requirements.txt
+python mock_mcp_server.py           # SSE endpoint http://localhost:9201/sse
 ```
 
-Now you can access the cards:
+**Card agent (A2A)** – Python/LangChain agent called through Camunda's **A2A Client connector**:
 
 ```shell
-curl -X GET http://localhost:8000/a2a/.well-known/agent.json
+cd python-agents/credit-card-support-a2a
+pip install -r requirements.txt
+export OPENAI_API_KEY=...           # PowerShell: $env:OPENAI_API_KEY = "..."
+uvicorn credit_card_loss_agent:app --host 0.0.0.0 --port 8000
 ```
 
-Or send a message:
+Check it: `curl http://localhost:8000/a2a/.well-known/agent-card.json`
+
+> Camunda's A2A Client currently speaks A2A protocol **0.3**, so `a2a-sdk` is pinned to `0.3.x`.
+
+## 5. Deploy the processes
 
 ```shell
-curl -X POST http://localhost:8000/a2a/ \
-  -H "Content-Type: application/json" \
-  -d '{
-    "jsonrpc":"2.0",
-    "id":"1",
-    "method":"message/send",
-    "params":{
-      "message":{
-        "messageId":"m-1",
-        "role":"user",
-        "parts":[{"kind":"text","text":"My card ending on 9876 was stolen. Please make sure nobody can use it! And I need a replacement one."}]
-      }
-    }
-  }'
+c8ctl deploy camunda-solution
 ```
 
-## A2A Prototype
+If you have several `c8ctl` profiles, add `--profile=<local profile>` so you don't deploy to the wrong cluster.
 
-### Exposing a Camunda process via A2A
+## 6. Try it
 
-Copy the `a2a-element-templates.json` to your modeler.
+Open <http://localhost:9400>, click **Need help?** and try (toggle the process trace with the grid icon):
 
-Add a start event of type `A2A Server (Inbound)`
+| Message | What happens |
+|---------|--------------|
+| `What are my account details? Customer id 42` | agent calls the account support agent, which uses MCP tools |
+| `Please report my credit card 5664 as stolen for quick replacement` | agent calls the card agent via A2A |
+| `I'd like to apply for a personal loan of €5,000 for 24 months` | loan support agent (long-term memory and vector search are stubbed with `noop`) |
+| `Hi` | ambiguous → agent asks a clarifying question and waits for your answer |
 
-Now you configure the Agent ID and its skills in the BPMN:
+Open <http://localhost:9400/admin> to see running conversations and to **flag fraud** or **block a customer**: this interrupts the AI agent from the outside through BPMN event subprocesses, with a manual review step in Tasklist.
 
-```xml
-    <bpmn:startEvent id="StartEvent_1" zeebe:modelerTemplate="dev.example.a2a.connector.inbound">
-      <bpmn:extensionElements>
-        <zeebe:properties>
-          <zeebe:property name="inbound.type" value="io.example:a2a:1" />
-          <zeebe:property name="agentId" value="TechnicalDemoAgent" />
-          <zeebe:property name="skills" value="check deepwiki, handle lost or stolen credit cards, ask a human that is around" />
-          <zeebe:property name="resultVariable" value="a2aProvidedInput" />
-        </zeebe:properties>
-      </bpmn:extensionElements>
-    </bpmn:startEvent>
-```
+## What is real and what is mocked
 
-Next up - you can start the **A2A Connector Prototype**:
+| Real | Mocked |
+|------|--------|
+| Camunda 8.10, AI Agent, MCP Client and A2A Client connectors | Customer data and accounts (`mock_mcp_server.py`) |
+| LLM calls (Bedrock) | `Load customer master data` (database) → `noop` job worker |
+| Message correlation and process trace (Camunda REST) | Loan knowledge base / memory → `noop` returning `[]` |
 
-```shell
-cd a2a-connector
-mvn clean spring-boot:run
-```
+## Troubleshooting
 
-This connects to the Camunda endpoints as defined above:
+- **Chat gets no answer / `message-not-correlated`** – the website logs correlation diagnostics. Check that `banking-support-agent` is deployed and the cluster was started with the secrets.
+- **Incident on the AI agent** – check the Bedrock keys and that Claude model access is enabled in the region used in the BPMN.
+- **Incident on a connector with `secrets.X` missing** – the variable wasn't in the environment when the cluster started. Restart the cluster from a shell where `.env` is loaded.
+- **MCP / A2A errors** – verify `http://localhost:9201/sse` and `http://localhost:8000/a2a/.well-known/agent-card.json` respond.
 
-```properties
-camunda.client.grpc-address=http://localhost:26500
-camunda.client.rest-address=http://localhost:8088
-```
+## Regenerate the screenshots
 
-### Camunda A2A Client
-
-The outbound connector can now call the Credit Card Loss Agent via A2A.
-
-There is no discovery phase implemented yet - but it would work comparable to MCP (https://docs.camunda.io/docs/next/components/early-access/alpha/mcp-client/#tool-discovery).
-
-```xml
- <bpmn:serviceTask id="Tool_A2A_CreditCardAgent" name="Handle lost or stolen credit cards" zeebe:modelerTemplate="dev.example.a2a.connector.outbound">
-        <bpmn:extensionElements>
-          <zeebe:taskDefinition type="dev.example:a2a:1" />
-          <zeebe:ioMapping>
-            <zeebe:input source="http://localhost:8000/a2a/" target="baseUrl" />
-            <zeebe:input source="A2A" target="mode" />
-            <zeebe:input source="= {&#10;  &#34;jsonrpc&#34;: &#34;2.0&#34;,&#10;  &#34;id&#34;: &#34;475478&#34;,&#10;  &#34;method&#34;: &#34;message/send&#34;,&#10;  &#34;params&#34;: {&#10;    &#34;message&#34;: {&#10;      &#34;messageId&#34;: &#34;m-123&#34;,&#10;      &#34;role&#34;: &#34;user&#34;,&#10;      &#34;parts&#34;: [&#10;        { &#34;text&#34;: &#34;My card ending on 9876 was stolen. Please make sure nobody can use it! And I need a replacement one.&#34; }&#10;      ]&#10;    }&#10;  }&#10;}" target="a2aPayload" />
-          </zeebe:ioMapping>
-          <zeebe:taskHeaders>
-            <zeebe:header key="resultVariable" value="toolCallResult" />
-          </zeebe:taskHeaders>
-        </bpmn:extensionElements>
-      </bpmn:serviceTask>
-```
-
-### Running an end-to-end example
-
-Deploy [example.bpmn](example.bpmn).
-
-List Agents:
-
-`GET http://localhost:8081/a2a/agents`
-
-Invoke an agent:
-
-`POST http://localhost:8081/a2a/agents/TechnicalDemoAgent/invoke`
-
-with payload example:
-
-```json
-{
-  "intent": "check document",
-  "inputText": "please check for github repo https://github.com/camunda/camunda, report my credt card 5664 as stolen for quick replacement, and possibly store a file somewhere",
-  "parameters": {
-    "documentId": "12345",
-    "priority": "high"
-  }
-}
-```
-
-Will kick of a process instance resulting in tools being executed:
-
-```json
-[
-    {
-        "id": "call_SaRMSaWTbaATaGS2hA7Prvf3",
-        "name": "Tool_Deepwiki",
-        "content": {
-            "name": "read_wiki_structure",
-            "content": [
-                {
-                    "type": "text",
-                    "text": "Available pages for camunda/camunda:\n\n- 1 Platform Overview\n- 2 Core Components\n - 2.1 Zeebe Workflow Engine\n - 2.2 Operate\n - 2.3 Tasklist\n - 2.4 Optimize\n - 2.5 Identity\n- 3 Data Architecture\n - 3.1 Exporter Architecture\n - 3.2 Process Instance Migration\n- 4 REST API\n- 5 Client Libraries\n - 5.1 Java Client\n - 5.2 Frontend Architecture\n- 6 Deployment and Operations\n - 6.1 Configuration\n - 6.2 Monitoring and Health\n- 7 Development and CI/CD\n - 7.1 Build System\n - 7.2 CI/CD Pipelines\n - 7.3 Docker and Containerization\n - 7.4 Preview Environments\n- 8 Contributing"
-                }
-            ],
-            "isError": false
-        }
-    },
-    {
-        "id": "call_xtZfzjPKoXzFL7J9Z4vkckr6",
-        "name": "Tool_A2A_CreditCardAgent",
-        "content": {
-            "statusCode": 200,
-            "body": {
-                "id": "475478",
-                "jsonrpc": "2.0",
-                "result": {
-                    "contextId": "7c12e770-800b-4d75-a152-e594edeb7993",
-                    "kind": "message",
-                    "messageId": "5a03d6c1-9b02-4208-91c7-c36f7cc4f729",
-                    "parts": [
-                        {
-                            "data": {
-                                "actions": [
-                                    {
-                                        "action": "freeze",
-                                        "status": "Card •••• 9876 frozen."
-                                    },
-                                    {
-                                        "action": "report_lost",
-                                        "status": "Lost report filed for card •••• 9876."
-                                    },
-                                    {
-                                        "action": "order_replacement",
-                                        "status": "Replacement ordered for •••• 9876 via express."
-                                    }
-                                ]
-                            },
-                            "kind": "data"
-                        }
-                    ],
-                    "role": "agent",
-                    "taskId": "38ac4e16-3a01-4f3e-a198-bc92c12884f4"
-                }
-            }
-        }
-    }
-]
-```
+See [scripts/screenshots](scripts/screenshots/README.md).

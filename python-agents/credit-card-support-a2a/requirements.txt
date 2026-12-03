@@ -8,6 +8,7 @@ langchain
 langchain-openai
 
 # A2A protocol (includes Starlette + SSE via extras)
-a2a-sdk[http-server]
+# Camunda's native A2A Client connector speaks A2A protocol 0.3 (SDK 0.3.x); do not upgrade to 1.x yet
+a2a-sdk[http-server]>=0.3.3,<0.4
 starlette
 sse-starlette

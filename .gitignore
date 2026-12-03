@@ -42,3 +42,6 @@ ngrok-*.yml
 *.env
 !.env.example
 _*.log
+
+# Screenshot tool
+scripts/screenshots/node_modules/

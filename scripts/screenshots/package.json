@@ -1,0 +1,15 @@
+{
+  "name": "bank-support-agent-screenshots",
+  "private": true,
+  "type": "module",
+  "description": "Regenerates the screenshots used in the README with Playwright",
+  "scripts": {
+    "install-browser": "playwright install chromium",
+    "capture": "node capture.mjs",
+    "capture:website": "node capture.mjs --only=website",
+    "capture:operate": "node capture.mjs --only=operate"
+  },
+  "dependencies": {
+    "playwright": "^1.50.0"
+  }
+}

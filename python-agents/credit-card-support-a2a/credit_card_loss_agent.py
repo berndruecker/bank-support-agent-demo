@@ -354,7 +354,7 @@ try:
     A2A_PUBLIC_CARD = AgentCard(
         name="Card Management Agent",
         description="Freezes/unfreezes cards, handles loss reports, orders replacements, and checks status.",
-        url="http://localhost:8000",  # adjust in prod
+        url=os.getenv("A2A_PUBLIC_URL", "http://localhost:8000/a2a/"),  # must point at the JSON-RPC endpoint (mounted at /a2a)
         version="1.0.0",
         default_input_modes=["text"],
         default_output_modes=["text"],

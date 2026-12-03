@@ -18,6 +18,7 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
+import os
 import time
 import uuid
 from collections import defaultdict
@@ -35,8 +36,9 @@ from sse_starlette.sse import EventSourceResponse
 logging.basicConfig(level=logging.INFO, format="%(asctime)s | %(levelname)s | %(name)s | %(message)s")
 log = logging.getLogger("bank-website")
 
-CAMUNDA_REST = "http://localhost:8080"
-CAMUNDA_AUTH = ("demo", "demo")
+# Configurable via environment (defaults match a local c8run cluster)
+CAMUNDA_REST = os.getenv("CAMUNDA_REST_ADDRESS", "http://localhost:8080")
+CAMUNDA_AUTH = (os.getenv("CAMUNDA_USERNAME", "demo"), os.getenv("CAMUNDA_PASSWORD", "demo"))
 CHANNEL_UUID = "2afef382-db76-4151-a6a3-079b58f0205f"
 CHAT_MESSAGE_NAME = f"io.camunda.chat.message.{CHANNEL_UUID}"
 STATIC_DIR = Path(__file__).parent / "static"
@@ -536,4 +538,4 @@ async def admin_trigger(payload: AdminTrigger):
 if __name__ == "__main__":
     import uvicorn
 
-    uvicorn.run(app, host="0.0.0.0", port=9400, log_level="info")
+    uvicorn.run(app, host="0.0.0.0", port=int(os.getenv("PORT", "9400")), log_level="info")

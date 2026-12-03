@@ -1,13 +1,3 @@
-# Core API server
-fastapi
+# Mock MCP server for the demo (see mock_mcp_server.py)
+mcp>=1.9,<2
 uvicorn[standard]
-sse-starlette
-
-# LangChain + OpenAI client
-langchain
-langchain-openai
-openai
-pydantic
-
-# A2A protocol (includes Starlette + SSE via extras)
-a2a-sdk[http-server]
