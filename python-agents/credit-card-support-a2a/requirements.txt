@@ -4,9 +4,9 @@ uvicorn[standard]
 pydantic
 
 # LangChain + OpenAI
-langchain
-langchain-openai
-
+langchain>=0.3.25,<1.0   # 1.x removed AgentExecutor/create_tool_calling_agent
+langchain-openai>=0.3,<1.0
+langchain-anthropic>=0.3,<1.0
 # A2A protocol (includes Starlette + SSE via extras)
 # Camunda's native A2A Client connector speaks A2A protocol 0.3 (SDK 0.3.x); do not upgrade to 1.x yet
 a2a-sdk[http-server]>=0.3.3,<0.4

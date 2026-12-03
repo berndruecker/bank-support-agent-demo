@@ -262,10 +262,46 @@ async def poll_trace(cid: str, pi_key: str) -> None:
             await asyncio.sleep(1.5)
 
 
+
+# ---------------------------------------------------------------------------
+# Mock job workers for the demo's `noop` and `echo` service tasks
+# ---------------------------------------------------------------------------
+# Several tasks in the BPMN models (customer master data, loan knowledge base, ...) are mocked with the
+# job type "noop" (completed as-is); the loan risk assessment uses "echo" (returns its input). Set NOOP_WORKER=false to run your own worker instead.
+NOOP_WORKER_ENABLED = os.getenv("NOOP_WORKER", "true").lower() != "false"
+
+
+async def noop_worker(job_type: str = "noop") -> None:
+    # "noop" completes without output; "echo" returns its `input` variable as `output`
+    log.info("mock job worker started (job type '%s')", job_type)
+    async with httpx.AsyncClient(timeout=30.0) as client:
+        while True:
+            try:
+                resp = await client.post(
+                    f"{CAMUNDA_REST}/v2/jobs/activation",
+                    json={"type": job_type, "worker": f"bank-website-{job_type}", "timeout": 30000,
+                          "maxJobsToActivate": 20, "requestTimeout": 10000},
+                    auth=CAMUNDA_AUTH,
+                )
+                resp.raise_for_status()
+                for job in resp.json().get("jobs", []):
+                    variables = {"output": job.get("variables", {}).get("input")} if job_type == "echo" else {}
+                    await client.post(f"{CAMUNDA_REST}/v2/jobs/{job['jobKey']}/completion",
+                                      json={"variables": variables}, auth=CAMUNDA_AUTH)
+            except asyncio.CancelledError:
+                raise
+            except Exception as exc:  # cluster not up yet, etc.
+                log.warning("noop worker: %s - retrying in 3s", exc)
+                await asyncio.sleep(3)
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     log.info("bank-website up on port 9400; CAMUNDA_REST=%s", CAMUNDA_REST)
+    mock_tasks = [asyncio.create_task(noop_worker(t)) for t in ("noop", "echo")] if NOOP_WORKER_ENABLED else []
     yield
+    for t in mock_tasks:
+        t.cancel()
     for t in TRACE_TASKS.values():
         t.cancel()
 

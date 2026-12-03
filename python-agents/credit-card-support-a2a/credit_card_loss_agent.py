@@ -23,7 +23,7 @@ from fastapi import FastAPI
 from fastapi.responses import JSONResponse
 
 # ---- LangChain imports ----
-from langchain_openai import ChatOpenAI
+from langchain_openai import ChatOpenAI  # OpenAI is optional at runtime; see _build_llm()
 from langchain.tools import StructuredTool
 from langchain.agents import AgentExecutor, create_tool_calling_agent
 from langchain.prompts import ChatPromptTemplate, MessagesPlaceholder
@@ -214,10 +214,22 @@ prompt = ChatPromptTemplate.from_messages(
 # Build agent
 # ===========================
 
-llm = ChatOpenAI(
-    model="gpt-4o-mini",  # any tool-calling-capable model
-    temperature=0,
-)
+def _build_llm():
+    """Pick the LLM from the environment: Anthropic if ANTHROPIC_API_KEY is set, else OpenAI.
+
+    Override with LLM_PROVIDER=anthropic|openai and LLM_MODEL=<model name>."""
+    provider = os.getenv("LLM_PROVIDER") or ("anthropic" if os.getenv("ANTHROPIC_API_KEY") else "openai")
+    if provider == "anthropic":
+        from langchain_anthropic import ChatAnthropic
+        model = os.getenv("LLM_MODEL") or os.getenv("ANTHROPIC_MODEL") or "claude-sonnet-5-5"
+        logger.info("Card agent LLM: Anthropic %s", model)
+        return ChatAnthropic(model=model)  # newer Claude models reject `temperature`
+    model = os.getenv("LLM_MODEL") or "gpt-4o-mini"  # any tool-calling-capable model
+    logger.info("Card agent LLM: OpenAI %s", model)
+    return ChatOpenAI(model=model, temperature=0)
+
+
+llm = _build_llm()
 
 agent = create_tool_calling_agent(llm=llm, tools=tools, prompt=prompt)
 
@@ -533,4 +545,4 @@ if __name__ == "__main__":
     # Use PORT environment variable (for Cloud Run) or default to 8000 for local development
     port = int(os.environ.get("PORT", 8000))
     logger.info(f"Starting Credit Card Management Agent on http://0.0.0.0:{port}")
-    uvicorn.run("credit_card_loss_agent:app", host="0.0.0.0", port=port, reload=False)
+    uvicorn.run("credit_card_loss_agent:app", host="0.0.0.0", port=port, reload=False, http="h11")
