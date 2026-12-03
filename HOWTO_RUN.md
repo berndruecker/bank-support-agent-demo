@@ -5,7 +5,7 @@ This gets you from a fresh clone to a working chat with the banking support agen
 ```
 Browser ── bank website (:9400) ── Camunda 8.10 (c8run :8080) ──┬── Mock MCP server  (:9201)  account tools
                                     banking-support-agent.bpmn  ├── Card agent (A2A)   (:8000)  Python / LangChain
-                                    + AI Agent connector        └── AWS Bedrock (Claude)        LLM
+                                    + AI Agent connector        └── Anthropic API (Claude)      LLM
 ```
 
 ## 1. Prerequisites
@@ -16,15 +16,13 @@ Browser ── bank website (:9400) ── Camunda 8.10 (c8run :8080) ──┬�
 | `c8ctl` | 4.6.1+ | start the local cluster, deploy the models (`npm install -g @camunda8/cli`) |
 | Java | 21+ | needed by c8run (started via `c8ctl`) |
 | Python | 3.11+ | bank website, mock MCP server, card agent |
-| AWS account with Bedrock | Claude model access enabled in `us-east-1` | the LLM used by the agents |
+| Anthropic API key | | the LLM used by the agents (other providers: see below) |
 | OpenAI API key | | only for the Python card agent |
-
-> The agents use AWS Bedrock by default. You can switch the model provider in the AI Agent elements (Anthropic, OpenAI, ...) in the Modeler.
 
 ## 2. Configure secrets
 
 ```shell
-cp .env.example .env     # then fill in the AWS keys (and OPENAI_API_KEY)
+cp .env.example .env     # then fill in ANTHROPIC_API_KEY (and OPENAI_API_KEY for the card agent)
 ```
 
 All variables in `.env` become connector secrets (`{{secrets.NAME}}` in the BPMN). They must be in the environment **of the process that starts the cluster** – see the header of [.env.example](.env.example).
@@ -99,18 +97,32 @@ Open <http://localhost:9400>, click **Need help?** and try (toggle the process t
 
 Open <http://localhost:9400/admin> to see running conversations and to **flag fraud** or **block a customer**: this interrupts the AI agent from the outside through BPMN event subprocesses, with a manual review step in Tasklist.
 
+## Local chat only
+
+The only channel this guide uses is the **chat on the local bank website**. The email channel (Gmail), the phone/RPA/loan-underwriting side paths and the third-party webhook in the communication sub-processes are not needed; their secrets are placeholders in `.env.example`.
+
+## Use a different LLM provider
+
+The model **key and name** are secrets (`ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL`), so you can change those without touching the models. The **provider** itself is a fixed choice in the AI Agent element template and cannot be switched through a secret. To use OpenAI, Bedrock, Gemini, etc., open these four elements in the Modeler and change the *Model provider* (re-enter the key/model there, ideally as secrets again):
+
+- `banking-support-agent`: *Customer Support Agent*
+- `account-support-agent`: *Account Support*
+- `loan-support-agent`: the AI Agent subprocess (`Subprocess_AvailableTools`) and the *Agent as a Judge* task
+
+Set the provider fields on the AI Agent element in the Modeler (model provider dropdown), then redeploy with `c8ctl deploy camunda-solution`. See the [model providers](https://docs.camunda.io/docs/components/connectors/out-of-the-box-connectors/agentic-ai-aiagent-model-providers/) documentation. The card agent (Python) uses OpenAI via `langchain-openai`; change it in `credit_card_loss_agent.py` if you prefer another provider.
+
 ## What is real and what is mocked
 
 | Real | Mocked |
 |------|--------|
 | Camunda 8.10, AI Agent, MCP Client and A2A Client connectors | Customer data and accounts (`mock_mcp_server.py`) |
-| LLM calls (Bedrock) | `Load customer master data` (database) → `noop` job worker |
+| LLM calls (Anthropic API) | `Load customer master data` (database) → `noop` job worker |
 | Message correlation and process trace (Camunda REST) | Loan knowledge base / memory → `noop` returning `[]` |
 
 ## Troubleshooting
 
 - **Chat gets no answer / `message-not-correlated`** – the website logs correlation diagnostics. Check that `banking-support-agent` is deployed and the cluster was started with the secrets.
-- **Incident on the AI agent** – check the Bedrock keys and that Claude model access is enabled in the region used in the BPMN.
+- **Incident on the AI agent** – check `ANTHROPIC_API_KEY` and that `ANTHROPIC_MODEL` is a model your key can use.
 - **Incident on a connector with `secrets.X` missing** – the variable wasn't in the environment when the cluster started. Restart the cluster from a shell where `.env` is loaded.
 - **MCP / A2A errors** – verify `http://localhost:9201/sse` and `http://localhost:8000/a2a/.well-known/agent-card.json` respond.
 
